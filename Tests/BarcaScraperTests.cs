@@ -11,11 +11,11 @@ public sealed class BarcaScraperTests
     public async Task ScrapeAsync_ParsesTicketLinksAndClosingForm()
     {
         const string html = """
-            <p><strong>AVAILABLE MATCHES</strong></p>
-            <p><strong>VALENCIA - FC BARCELONA*</strong></p>
+            <h2><strong>AVAILABLE MATCHES</strong></h2>
+            <h2><strong>VALENCIA - FC BARCELONA*</strong></h2>
             <p>Closing form: 25 August, 11.59 PM</p>
             <div><a class="button button--primary" href="/webapp/en/desplacaments/213/">VALENCIA - FC BARCELONA TICKETS</a></div>
-            <p><strong>SEVILLA - FC BARCELONA</strong></p>
+            <h2><strong>SEVILLA - FC BARCELONA</strong></h2>
             <p>Date: 12 September 2026</p>
             <div><a class="button" href="https://tickets.example.test/214">SEVILLA TICKETS</a></div>
             <p>*The match schedule is subject to possible changes</p>

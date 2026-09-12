@@ -25,7 +25,7 @@ public sealed class BarcaScraper(HttpClient httpClient) : IBarcaScraper
     internal static List<MatchInfo> ParseMatches(string html)
     {
         var document = new HtmlParser().ParseDocument(html);
-        var marker = document.QuerySelectorAll("p")
+        var marker = document.QuerySelectorAll("*")
             .FirstOrDefault(p => Normalize(p.TextContent).Equals("AVAILABLE MATCHES", StringComparison.OrdinalIgnoreCase));
         if (marker is null)
             throw new InvalidOperationException("The 'AVAILABLE MATCHES' section was not found. Refusing to treat this as an empty result.");
@@ -46,7 +46,9 @@ public sealed class BarcaScraper(HttpClient httpClient) : IBarcaScraper
                 pendingDate = null;
                 pendingClosingForm = null;
             }
-            else if (node.LocalName.Equals("p", StringComparison.OrdinalIgnoreCase) && node.QuerySelector("strong") is not null)
+            else if ((node.LocalName.Equals("h2", StringComparison.OrdinalIgnoreCase) || node.LocalName.Equals("p", StringComparison.OrdinalIgnoreCase)) &&
+                     node.QuerySelector("strong") is not null &&
+                     !text.Equals("AVAILABLE MATCHES", StringComparison.OrdinalIgnoreCase))
                 pendingName = text.TrimEnd('*').Trim();
             else
             {
@@ -80,7 +82,8 @@ public sealed class BarcaScraper(HttpClient httpClient) : IBarcaScraper
     }
 
     private static bool IsTicketLink(IElement link) => !string.IsNullOrWhiteSpace(link.GetAttribute("href")) &&
-        (link.ClassList.Contains("button") || Normalize(link.TextContent).Contains("TICKETS", StringComparison.OrdinalIgnoreCase));
+        (Normalize(link.TextContent).Contains("TICKETS", StringComparison.OrdinalIgnoreCase) ||
+         link.GetAttribute("href")!.Contains("/desplacaments/", StringComparison.OrdinalIgnoreCase));
     private static bool IsEndOfAvailableMatches(string text) => text.StartsWith("*The match schedule", StringComparison.OrdinalIgnoreCase) || text.StartsWith("No changes, returns", StringComparison.OrdinalIgnoreCase);
     private static string? TryExtractMatchDate(string text) => text.Contains("closing", StringComparison.OrdinalIgnoreCase)
         ? null : text.Contains("date", StringComparison.OrdinalIgnoreCase) || text.Contains("kick-off", StringComparison.OrdinalIgnoreCase) || text.Contains("match schedule", StringComparison.OrdinalIgnoreCase) ? text : null;

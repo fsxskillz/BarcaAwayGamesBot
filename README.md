@@ -7,8 +7,8 @@ Small .NET 10 scraper that checks the official FC Barcelona away-ticket page onc
 The official page currently represents the relevant content as adjacent elements inside the article body:
 
 ```html
-<p><strong>AVAILABLE MATCHES</strong></p>
-<p><strong>VALENCIA- FC BARCELONA*</strong></p>
+<h2><strong>AVAILABLE MATCHES</strong></h2>
+<h2><strong>VALENCIA- FC BARCELONA*</strong></h2>
 <p>Closing form: 25 August, 11.59 PM</p>
 <div class="articleWidget center">
   <div class="embeddable-button">
