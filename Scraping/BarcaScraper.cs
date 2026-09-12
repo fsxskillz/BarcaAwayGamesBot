@@ -25,8 +25,12 @@ public sealed class BarcaScraper(HttpClient httpClient) : IBarcaScraper
     internal static List<MatchInfo> ParseMatches(string html)
     {
         var document = new HtmlParser().ParseDocument(html);
-        var marker = document.QuerySelectorAll("*")
-            .FirstOrDefault(p => Normalize(p.TextContent).Equals("AVAILABLE MATCHES", StringComparison.OrdinalIgnoreCase));
+        // Deliberately inspect text, not a tag name: the site has used both <p> and <h2>.
+        var markerCandidates = document.QuerySelectorAll("*")
+            .Where(element => Normalize(element.TextContent).Equals("AVAILABLE MATCHES", StringComparison.OrdinalIgnoreCase))
+            .ToList();
+        var marker = markerCandidates.FirstOrDefault(element => element.NextElementSibling is not null)
+                     ?? markerCandidates.FirstOrDefault();
         if (marker is null)
             throw new InvalidOperationException("The 'AVAILABLE MATCHES' section was not found. Refusing to treat this as an empty result.");
 

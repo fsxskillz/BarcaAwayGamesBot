@@ -48,6 +48,24 @@ public sealed class BarcaScraperTests
         Assert.Contains("AVAILABLE MATCHES", exception.Message);
     }
 
+    [Fact]
+    public async Task ScrapeAsync_AlsoAcceptsParagraphMarker()
+    {
+        const string html = """
+            <p>AVAILABLE MATCHES</p>
+            <p><strong>ATHLETIC CLUB - FC BARCELONA</strong></p>
+            <p>Closing form: 30 September, 23.59 PM</p>
+            <div><a href="https://taquilla.fcbarcelona.cat/webapp/en/desplacaments/217/">ATHLETIC CLUB TICKETS</a></div>
+            <p>No changes, returns and/or cancellations are possible once the purchase is complete.</p>
+            """;
+        using var client = new HttpClient(new StubHandler(html));
+
+        var match = Assert.Single(await new BarcaScraper(client).ScrapeAsync());
+
+        Assert.Equal("ATHLETIC CLUB - FC BARCELONA", match.Name);
+        Assert.Equal("30 September, 23.59 PM", match.ClosingForm);
+    }
+
     private sealed class StubHandler(string html) : HttpMessageHandler
     {
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) => Task.FromResult(
