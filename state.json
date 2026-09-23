@@ -39,6 +39,14 @@
       "closingForm": "27 September, 23.59 PM",
       "ticketUrl": "https://taquilla.fcbarcelona.cat/webapp/en/desplacaments/217/",
       "firstSeenAt": "2026-09-21T14:07:05.360297+00:00"
+    },
+    {
+      "id": "https://taquilla.fcbarcelona.cat/webapp/en/desplacaments/218/",
+      "name": "REAL BETIS - FC BARCELONA",
+      "date": null,
+      "closingForm": "29 September, 23.59 PM",
+      "ticketUrl": "https://taquilla.fcbarcelona.cat/webapp/en/desplacaments/218/",
+      "firstSeenAt": "2026-09-23T12:44:52.3463618+00:00"
     }
   ]
 }
