@@ -47,6 +47,14 @@
       "closingForm": "29 September, 23.59 PM",
       "ticketUrl": "https://taquilla.fcbarcelona.cat/webapp/en/desplacaments/218/",
       "firstSeenAt": "2026-09-23T12:44:52.3463618+00:00"
+    },
+    {
+      "id": "https://taquilla.fcbarcelona.cat/webapp/en/desplacaments/219/",
+      "name": "SABAH - FC BARCELONA",
+      "date": null,
+      "closingForm": "18 October, 23.59 PM",
+      "ticketUrl": "https://taquilla.fcbarcelona.cat/webapp/en/desplacaments/219/",
+      "firstSeenAt": "2026-10-07T14:28:53.3066644+00:00"
     }
   ]
 }
