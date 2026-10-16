@@ -55,6 +55,14 @@
       "closingForm": "18 October, 23.59 PM",
       "ticketUrl": "https://taquilla.fcbarcelona.cat/webapp/en/desplacaments/219/",
       "firstSeenAt": "2026-10-07T14:28:53.3066644+00:00"
+    },
+    {
+      "id": "https://taquilla.fcbarcelona.cat/webapp/en/desplacaments/220/",
+      "name": "ATL\u00C9TICO DE MADRID - FC BARCELONA",
+      "date": null,
+      "closingForm": "21 October, 23.59 PM",
+      "ticketUrl": "https://taquilla.fcbarcelona.cat/webapp/en/desplacaments/220/",
+      "firstSeenAt": "2026-10-16T12:23:49.9904761+00:00"
     }
   ]
 }
