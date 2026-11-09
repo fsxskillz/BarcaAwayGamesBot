@@ -63,6 +63,14 @@
       "closingForm": "21 October, 23.59 PM",
       "ticketUrl": "https://taquilla.fcbarcelona.cat/webapp/en/desplacaments/220/",
       "firstSeenAt": "2026-10-16T12:23:49.9904761+00:00"
+    },
+    {
+      "id": "https://taquilla.fcbarcelona.cat/webapp/en/desplacaments/221/",
+      "name": "DEPORTIVO DE LA CORU\u00D1A- FC BARCELONAClosing form: 15/11/26- 23.59PM",
+      "date": null,
+      "closingForm": null,
+      "ticketUrl": "https://taquilla.fcbarcelona.cat/webapp/en/desplacaments/221/",
+      "firstSeenAt": "2026-11-09T17:27:43.2326661+00:00"
     }
   ]
 }
