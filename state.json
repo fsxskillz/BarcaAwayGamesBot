@@ -71,6 +71,14 @@
       "closingForm": null,
       "ticketUrl": "https://taquilla.fcbarcelona.cat/webapp/en/desplacaments/221/",
       "firstSeenAt": "2026-11-09T17:27:43.2326661+00:00"
+    },
+    {
+      "id": "https://taquilla.fcbarcelona.cat/webapp/en/desplacaments/222/",
+      "name": "M\u00C1LAGA- FC BARCELONAClosing form: 03/12/26- 23.59PM",
+      "date": null,
+      "closingForm": null,
+      "ticketUrl": "https://taquilla.fcbarcelona.cat/webapp/en/desplacaments/222/",
+      "firstSeenAt": "2026-11-30T20:13:04.8478447+00:00"
     }
   ]
 }
