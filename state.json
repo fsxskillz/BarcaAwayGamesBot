@@ -87,6 +87,14 @@
       "closingForm": null,
       "ticketUrl": "https://taquilla.fcbarcelona.cat/webapp/en/desplacaments/223/",
       "firstSeenAt": "2026-12-03T21:14:35.2599938+00:00"
+    },
+    {
+      "id": "https://taquilla.fcbarcelona.cat/webapp/en/desplacaments/224/",
+      "name": "OSASUNA- FC BARCELONAClosing form: 20/12/26- 23.59PM",
+      "date": null,
+      "closingForm": null,
+      "ticketUrl": "https://taquilla.fcbarcelona.cat/webapp/en/desplacaments/224/",
+      "firstSeenAt": "2026-12-18T13:49:50.8922917+00:00"
     }
   ]
 }
