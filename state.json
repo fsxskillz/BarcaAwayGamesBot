@@ -95,6 +95,14 @@
       "closingForm": null,
       "ticketUrl": "https://taquilla.fcbarcelona.cat/webapp/en/desplacaments/224/",
       "firstSeenAt": "2026-12-18T13:49:50.8922917+00:00"
+    },
+    {
+      "id": "https://taquilla.fcbarcelona.cat/webapp/en/desplacaments/225/",
+      "name": "SPORTING GIJ\u00D3N - FC BARCELONAClosing form: 27/12/26- 23.59PM",
+      "date": null,
+      "closingForm": null,
+      "ticketUrl": "https://taquilla.fcbarcelona.cat/webapp/en/desplacaments/225/",
+      "firstSeenAt": "2026-12-23T14:52:10.8293424+00:00"
     }
   ]
 }
